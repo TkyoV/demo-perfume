@@ -18,6 +18,28 @@ header{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:30
 .bag{display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:99px;border:1px solid rgba(255,255,255,.25);background:rgba(7,3,4,.45);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--w);font:600 .8rem Manrope,sans-serif;cursor:pointer}
 .bag b{display:grid;place-items:center;min-width:22px;height:22px;border-radius:99px;background:var(--r2);font-size:.75rem;transition:transform .25s}
 .bag b.pop{transform:scale(1.5)}
+.bag{width:44px;height:44px;padding:0;justify-content:center}
+.bag svg,.dock svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.dock{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 14px);z-index:30;display:flex;gap:4px;padding:6px;border-radius:99px;background:rgba(255,255,255,.1);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1px solid rgba(255,255,255,.22);box-shadow:0 10px 40px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.25)}
+.dock a{position:relative;display:grid;justify-items:center;gap:2px;width:76px;padding:8px 0 6px;border-radius:99px;color:var(--w);text-decoration:none;font:600 .62rem Manrope,sans-serif;transition:background .2s,box-shadow .2s}
+.dock a.on{background:rgba(255,42,61,.85);box-shadow:0 4px 18px rgba(255,30,60,.5)}
+.dock b{position:absolute;top:2px;right:16px;display:none;place-items:center;min-width:17px;height:17px;border-radius:99px;background:#fff;color:#d0001f;font-size:.62rem;transition:transform .25s}
+.dock b.pop{transform:scale(1.4)}
+.info{padding:12vh 18px 6vh}
+.info h2{font-size:min(10vw,58px);line-height:1;margin-bottom:5vh}
+.ic{padding:18px 0;border-top:1px solid rgba(255,255,255,.18)}
+.ic h3{font-size:1.2rem}
+.ic p{color:var(--d);font-size:.9rem;line-height:1.55;margin-top:.3rem}
+.scrim{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .25s}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:41;max-width:520px;margin:0 auto;padding:24px 20px calc(env(safe-area-inset-bottom,0px) + 24px);border-radius:28px 28px 0 0;background:rgba(22,6,10,.9);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border:1px solid rgba(255,255,255,.18);transform:translateY(105%);visibility:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),visibility .35s}
+.open .scrim{opacity:1;pointer-events:auto}
+.open .sheet{transform:none;visibility:visible}
+.sheet h2{font-size:1.9rem}
+.sheet p.m{color:var(--d);font-size:.88rem;margin:.3rem 0 .6rem}
+.sheet input{width:100%;margin-top:10px;padding:14px 16px;border-radius:14px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:var(--w);font:inherit}
+.sheet .row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:18px}
+.lnk{background:none;border:0;color:var(--d);font:600 .85rem Manrope,sans-serif;text-decoration:underline;cursor:pointer}
+.xs{position:absolute;top:14px;right:16px;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:none;color:var(--w);font-size:1rem;cursor:pointer}
 /* buttons */
 .btn{display:inline-flex;align-items:center;gap:14px;padding:7px 7px 7px 22px;border:0;border-radius:99px;background:linear-gradient(180deg,#ff5566,#d0001f);color:#fff;font:600 .95rem Manrope,sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 10px 30px rgba(255,30,60,.45),inset 0 1px 0 rgba(255,255,255,.45);transition:transform .15s,box-shadow .2s}
 .btn i{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#fff;color:#d0001f;font-style:normal;font-size:1.1rem;transition:transform .25s}
@@ -64,14 +86,14 @@ header{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:30
 #pn{font-size:min(11vw,52px);margin-top:2vh}
 #pd{max-width:32ch;margin:.6rem auto 1.6rem;color:var(--d);line-height:1.55;font-size:.92rem}
 /* outro */
-.outro{padding:10vh 18px 4vh;text-align:center;overflow:hidden}
+.outro{padding:10vh 18px 110px;text-align:center;overflow:hidden}
 .outro .mega{font-size:min(27vw,200px);line-height:.85;color:transparent;-webkit-text-stroke:2px var(--r2);margin-top:8vh}
 .outro p.s{font-size:.78rem;color:var(--d);margin-top:3vh}
 @media(prefers-reduced-motion:reduce){.ringt,.bottle svg{animation:none}}
 </style>
 </head>
 <body>
-<header><a class="logo sy" href="#top">VOID</a><button class="bag" type="button" id="bag" aria-label="Bag">Bag <b id="cnt">0</b></button></header>
+<header><a class="logo sy" href="#top">VOID</a><button class="bag" type="button" id="acct" aria-label="Account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></button></header>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
   <linearGradient id="ch" x1="0" x2="1"><stop offset="0" stop-color="#777"/><stop offset=".45" stop-color="#f4f4f4"/><stop offset="1" stop-color="#555"/></linearGradient>
@@ -131,11 +153,38 @@ header{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:30
   <button class="btn" type="button" id="add">Add to bag <i>+</i></button>
 </section>
 
+<section class="info" id="info">
+  <h2 class="sy">Information</h2>
+  <div class="ic"><h3 class="sy">Delivery</h3><p>Ships in 2 to 4 days. Free delivery on orders over $150.</p></div>
+  <div class="ic"><h3 class="sy">Engraving</h3><p>Add your name or a date to the bottle for free. Up to 12 letters.</p></div>
+  <div class="ic"><h3 class="sy">Returns</h3><p>Unopened bottles can come back within 14 days.</p></div>
+  <div class="ic"><h3 class="sy">Contact</h3><p>Questions or orders? Message us on WhatsApp any day.</p></div>
+</section>
+
 <footer class="outro">
   <a class="btn" href="#top">Back to the top <i>&uarr;</i></a>
   <div class="mega sy" aria-hidden="true">VOID</div>
   <p class="s">Demo website by Tokyo Void</p>
 </footer>
+
+<nav class="dock" aria-label="Main">
+  <a href="#top" class="on"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>Home</a>
+  <a href="#products"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6zM9 8a3 3 0 016 0"/></svg><b id="cnt">0</b>Shop</a>
+  <a href="#info"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>Info</a>
+</nav>
+
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="st" aria-hidden="true">
+  <button class="xs" type="button" id="xs" aria-label="Close">&times;</button>
+  <h2 class="sy" id="st">Sign in</h2>
+  <p class="m">Save your orders and your engraving names.</p>
+  <form id="af">
+    <input id="em" type="email" placeholder="Email" aria-label="Email" required>
+    <input type="password" placeholder="Password" aria-label="Password" required>
+    <div class="row"><button class="btn" type="submit" id="sb">Sign in <i>&rarr;</i></button><button class="lnk" type="button" id="sw">Create account</button></div>
+    <p class="m" id="am" role="status" style="margin-top:14px"></p>
+  </form>
+</div>
 
 <script>
 (function(){
@@ -161,9 +210,17 @@ header{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:30
     setTimeout(function(){big.style.setProperty('--liq',c.dataset.c);big.classList.remove('sw')},180);
     cur=c.dataset.n;$('pn').textContent=cur;$('pd').textContent=c.dataset.d;
   })});
-  function add(){n++;cnt.textContent=n;cnt.classList.add('pop');setTimeout(function(){cnt.classList.remove('pop')},250)}
+  function add(){n++;cnt.textContent=n;cnt.style.display='grid';cnt.classList.add('pop');setTimeout(function(){cnt.classList.remove('pop')},250)}
   $('add').addEventListener('click',add);
-  $('bag').addEventListener('click',function(){$('pick').scrollIntoView({behavior:'smooth'})});
+  var acct=$('acct'),sheet=$('sheet'),mode=0;
+  function openS(o){document.body.classList.toggle('open',o);sheet.setAttribute('aria-hidden',!o);if(o)$('em').focus();else acct.focus()}
+  acct.addEventListener('click',function(){openS(true)});$('scrim').addEventListener('click',function(){openS(false)});$('xs').addEventListener('click',function(){openS(false)});
+  addEventListener('keydown',function(e){if(e.key==='Escape')openS(false)});
+  $('sw').addEventListener('click',function(){mode=1-mode;$('st').textContent=mode?'Create account':'Sign in';$('sb').firstChild.textContent=mode?'Create account ':'Sign in ';$('sw').textContent=mode?'I have an account':'Create account'});
+  $('af').addEventListener('submit',function(e){e.preventDefault();$('am').textContent='This is a demo, so nothing was saved.'});
+  var links=[].slice.call(document.querySelectorAll('.dock a')),secs=['top','products','info'].map($);
+  function mark(){var m=innerHeight*.5,k=0;secs.forEach(function(s,i){if(s.getBoundingClientRect().top<=m)k=i});links.forEach(function(a,i){a.classList.toggle('on',i===k)})}
+  addEventListener('scroll',mark,{passive:true});mark();
 })();
 </script>
 </body>
