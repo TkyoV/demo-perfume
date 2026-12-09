@@ -2,133 +2,204 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Tokyo Void – Perfume Shop Demo</title>
-<meta name="claude:search" content="A demo perfume shop website by Tokyo Void. A glass perfume bottle moves, grows and turns as you scroll through four screens, with a glassy bottom bar of three icons. Looks like a dark luxury fragrance landing page.">
+<title>Void – Luxury Perfume</title>
+<meta name="claude:search" content="Void, a dark luxury perfume shop demo. A huge cream VOID wordmark sits behind a tilted black glass bottle that straightens as you scroll, then collections, a plum featured scent, scent types and a footer.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,500;1,500&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#14091a;--plum:#3a1646;--rose:#c9728f;--gold:#e8c88a;--mist:#f4e9ef;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
+:root{--bg:#09060b;--plum:#4a0f3a;--plum2:#1d0618;--cream:#f2e3c8;--gold:#f0b44c;--dim:rgba(242,227,200,.62);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box;margin:0}
-body{background:var(--ink);color:var(--mist);font-family:Jost,system-ui,sans-serif;font-weight:300}
-.track{height:520vh}
-.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(120% 90% at var(--gx,70%) 40%,var(--c1,#3a1646),var(--ink) 70%)}
-.brand{position:absolute;top:calc(env(safe-area-inset-top,0px) + 18px);left:0;right:0;text-align:center;font-family:'Bodoni Moda',Georgia,serif;font-style:italic;font-size:1.25rem;letter-spacing:.06em;z-index:5}
-.blob{position:absolute;border-radius:50%;filter:blur(50px);opacity:.35;will-change:transform}
-.b1{width:55vw;height:55vw;background:var(--rose);left:-15vw;top:55%}
-.b2{width:45vw;height:45vw;background:var(--gold);right:-12vw;top:10%;opacity:.22}
-.dust{position:absolute;inset:0;pointer-events:none}
-.dust i{position:absolute;width:3px;height:3px;border-radius:50%;background:var(--gold);opacity:.5}
-.bottle{position:absolute;left:50%;top:48%;width:min(46vw,210px);will-change:transform;filter:drop-shadow(0 30px 40px rgba(0,0,0,.55))}
-.bottle svg{display:block;width:100%;height:auto;overflow:visible}
-.t{position:absolute;max-width:min(44vw,300px);opacity:0;will-change:opacity,transform}
-.t h2{font-family:'Bodoni Moda',Georgia,serif;font-weight:500;font-size:clamp(1.6rem,6.4vw,2.8rem);line-height:1.1;margin-bottom:.6rem}
-.t p{font-size:.95rem;line-height:1.55;opacity:.85}
-.f1{left:6vw;top:34%}
-.f2a{right:6vw;top:17%;text-align:right}
-.f2b{left:6vw;bottom:24%}
-.f3a{left:6vw;top:20%}
-.f3b{right:6vw;top:34%;text-align:right}
-.f3c{left:6vw;bottom:24%}
-.f4{left:6vw;top:36%;max-width:min(50vw,320px)}
-.notes b{display:block;font-family:'Bodoni Moda',Georgia,serif;font-weight:500;font-size:1.15rem;color:var(--gold);margin-bottom:.2rem}
-.btn{display:inline-block;margin-top:1.1rem;padding:.8rem 1.4rem;border-radius:999px;background:var(--gold);color:var(--ink);text-decoration:none;font-weight:400;font-size:.95rem}
-.btn:focus-visible,.bar a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-.bar{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 16px);display:flex;gap:6px;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.1);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.2);z-index:6}
-.bar a{display:grid;place-items:center;width:52px;height:44px;border-radius:999px;color:var(--mist)}
-.bar a.on{background:rgba(255,255,255,.18)}
-.bar svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.hint{position:absolute;bottom:calc(env(safe-area-inset-bottom,0px) + 80px);left:0;right:0;text-align:center;font-size:.8rem;opacity:.6;transition:opacity .3s}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--cream);font-family:'DM Sans',system-ui,sans-serif;font-weight:300;overflow-x:hidden}
+.serif{font-family:'Instrument Serif',Georgia,serif;font-weight:400}
+em{font-style:italic}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+header{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:16px 5vw}
+.logo{font-family:'Instrument Serif',Georgia,serif;font-size:1.7rem;text-decoration:none}
+nav{display:flex;gap:8px}
+nav a{font-size:.72rem;padding:6px 12px;border:1px solid rgba(242,227,200,.35);border-radius:99px;text-decoration:none;background:rgba(9,6,11,.35);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+/* hero */
+.track{height:300vh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(70% 55% at 50% 58%,#7a1f5c 0%,#2a0a26 45%,var(--bg) 80%)}
+.word{position:absolute;left:0;right:0;top:15%;text-align:center;font-size:clamp(9rem,44vw,32rem);line-height:.9;color:var(--cream);will-change:transform,opacity}
+.bottle{position:absolute;left:50%;top:56%;width:min(52vw,300px);will-change:transform;filter:drop-shadow(0 40px 50px rgba(0,0,0,.7))}
+.bottle svg{display:block;width:100%;height:auto}
+.wood{position:absolute;left:50%;top:78%;width:min(95vw,640px);height:90px;transform:translateX(-50%);background:radial-gradient(50% 60% at 50% 40%,#3b2a2f,transparent 70%);filter:blur(6px)}
+.tag{position:absolute;left:5vw;bottom:calc(env(safe-area-inset-bottom,0px) + 7vh);font-size:clamp(1.7rem,6.5vw,3rem);line-height:1.05}
+.tag em{color:var(--cream)}
+.sub{position:absolute;right:5vw;bottom:calc(env(safe-area-inset-bottom,0px) + 18vh);width:34vw;max-width:220px;font-size:.78rem;line-height:1.5;color:var(--dim);text-align:right}
+.ring{position:absolute;right:5vw;bottom:calc(env(safe-area-inset-bottom,0px) + 6vh);width:84px;height:84px;display:grid;place-items:center;text-decoration:none}
+.ring svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 18s linear infinite}
+.ring span{width:38px;height:38px;border-radius:50%;background:var(--gold);color:var(--bg);display:grid;place-items:center;font-size:1.1rem}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* sections */
+section{position:relative;padding:18vh 6vw}
+.eyebrow{font-size:.75rem;color:var(--dim);margin-bottom:1.2rem}
+.big{font-size:clamp(2.2rem,8.5vw,5rem);line-height:1.05;max-width:16ch}
+.statement .w{opacity:.16;transition:opacity .25s}
+.statement p.small{margin-top:2rem;max-width:34ch;color:var(--dim);line-height:1.6}
+h2.title{font-size:clamp(2.2rem,8vw,4rem);text-align:center;margin-bottom:3rem}
+.cards{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 6vw 10px;margin:0 -6vw}
+.card{flex:0 0 72vw;max-width:340px;scroll-snap-align:center;border:1px solid rgba(242,227,200,.2);border-radius:6px;background:linear-gradient(#150d17,#0d070f);padding:26px 20px 20px;text-align:center}
+.card:nth-child(2){border-color:var(--gold)}
+.card .art{height:240px;display:grid;place-items:center}
+.card svg{width:96px;height:auto;filter:drop-shadow(0 20px 20px rgba(0,0,0,.6))}
+.card h3{font-size:1.7rem;margin-top:10px}
+.card p{font-size:.85rem;color:var(--dim);margin:.3rem 0 .9rem}
+.price{color:var(--gold);font-size:.95rem}
+/* feature */
+.feature{background:linear-gradient(#240a1e,var(--plum) 40%,var(--plum2));overflow:hidden;padding:16vh 6vw 12vh}
+.feature .name{position:absolute;left:0;right:0;top:9vh;text-align:center;font-size:clamp(7rem,34vw,24rem);line-height:.9;color:var(--cream);will-change:transform}
+.feature .stagebox{position:relative;height:min(105vw,520px);display:grid;place-items:center;margin-top:8vh}
+.feature .stagebox svg{width:min(48vw,240px);height:auto;filter:drop-shadow(0 30px 40px rgba(0,0,0,.6));will-change:transform}
+.facts{max-width:520px;margin:2rem auto 0}
+.facts h3{font-size:2.2rem}
+.facts p{color:var(--dim);line-height:1.6;margin:.5rem 0 1.2rem}
+.facts dl{display:grid;grid-template-columns:auto 1fr;gap:10px 22px;border-top:1px solid rgba(242,227,200,.2);padding-top:1rem;font-size:.9rem}
+.facts dt{color:var(--dim)}
+.btn{display:inline-block;margin-top:1.6rem;padding:.9rem 1.7rem;border:0;border-radius:99px;background:var(--gold);color:var(--bg);font:400 .95rem 'DM Sans',sans-serif;text-decoration:none;cursor:pointer}
+.btn.ghost{background:none;color:var(--cream);border:1px solid rgba(242,227,200,.4);margin-left:8px}
+/* scent types */
+.types{text-align:center}
+.types ul{list-style:none;padding:0}
+.types li{font-size:clamp(2.6rem,12vw,6rem);line-height:1.15;opacity:.2;transition:opacity .2s,transform .2s}
+.types li:nth-child(even){font-style:italic}
+/* beyond */
+.beyond{min-height:90vh;display:grid;place-items:center;text-align:center;background:radial-gradient(60% 50% at 50% 50%,#6a1a52,var(--bg) 75%)}
+.beyond h2{font-size:clamp(2.4rem,10vw,6rem);line-height:1.05;max-width:12ch;will-change:transform}
+/* footer */
+.news{display:grid;gap:1.4rem;max-width:560px;margin:0 auto 12vh}
+.news h2{font-size:clamp(2rem,7vw,3rem);line-height:1.1}
+.news form{display:flex;gap:8px}
+.news input{flex:1;min-width:0;padding:.9rem 1.1rem;border-radius:99px;border:1px solid rgba(242,227,200,.35);background:none;color:var(--cream);font:inherit}
+.news .btn{margin:0}
+footer{position:relative;overflow:hidden;padding:0 6vw;text-align:center}
+footer ul{list-style:none;padding:0;display:flex;justify-content:center;gap:22px;flex-wrap:wrap;font-size:.85rem;color:var(--dim)}
+footer .mega{font-size:clamp(9rem,46vw,34rem);line-height:.78;color:var(--cream);margin-top:8vh;margin-bottom:-.12em}
+@media(min-width:760px){.cards{margin:0;padding:0;overflow:visible;justify-content:center}.card{flex:0 1 300px}}
+@media(prefers-reduced-motion:reduce){.ring svg{animation:none}}
 </style>
 </head>
 <body>
-<div class="track" id="track">
-<div class="stage" id="stage">
-  <div class="brand">Tokyo Void</div>
-  <div class="blob b1" id="b1"></div><div class="blob b2" id="b2"></div>
-  <div class="dust" id="dust"></div>
+<header>
+  <a class="logo" href="#top">Void</a>
+  <nav aria-label="Main"><a href="#collections">Shop</a><a href="#scents">Scents</a><a href="#contact">Contact</a></nav>
+</header>
 
-  <div class="bottle" id="bottle">
-    <svg viewBox="0 0 200 330" aria-label="Perfume bottle">
-      <defs>
-        <linearGradient id="glass" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".25" stop-color="#fff" stop-opacity=".08"/><stop offset=".8" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#fff" stop-opacity=".4"/></linearGradient>
-        <linearGradient id="liq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0b3c6"/><stop offset="1" stop-color="#b8527a"/></linearGradient>
-        <linearGradient id="gold" x1="0" x2="1"><stop offset="0" stop-color="#b98e4d"/><stop offset=".5" stop-color="#f6e0aa"/><stop offset="1" stop-color="#a77d3e"/></linearGradient>
-      </defs>
-      <rect x="82" y="8" width="36" height="52" rx="6" fill="url(#gold)"/>
-      <rect x="88" y="58" width="24" height="26" fill="url(#gold)" opacity=".8"/>
-      <rect x="20" y="84" width="160" height="236" rx="26" fill="url(#liq)"/>
-      <rect x="20" y="84" width="160" height="236" rx="26" fill="url(#glass)" stroke="#fff" stroke-opacity=".5"/>
-      <rect x="44" y="140" width="112" height="100" rx="4" fill="#14091a" fill-opacity=".55" stroke="#e8c88a" stroke-opacity=".7"/>
-      <text x="100" y="186" text-anchor="middle" font-family="Bodoni Moda,Georgia,serif" font-style="italic" font-size="22" fill="#e8c88a">Void</text>
-      <text x="100" y="212" text-anchor="middle" font-family="Jost,sans-serif" font-size="9" letter-spacing="3" fill="#f4e9ef">EAU DE PARFUM</text>
-      <path d="M36 110 q-6 90 0 190" stroke="#fff" stroke-opacity=".6" stroke-width="5" fill="none" stroke-linecap="round"/>
-    </svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".3" stop-color="#fff" stop-opacity=".03"/><stop offset=".75" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#fff" stop-opacity=".28"/></linearGradient>
+    <linearGradient id="cap" x1="0" x2="1"><stop offset="0" stop-color="#111"/><stop offset=".5" stop-color="#3a3a3f"/><stop offset="1" stop-color="#0c0c0e"/></linearGradient>
+    <symbol id="bt" viewBox="0 0 200 320">
+      <rect x="62" y="4" width="76" height="62" rx="5" fill="url(#cap)"/>
+      <path d="M72 8v56M84 8v56M96 8v56M108 8v56M120 8v56M132 8v56" stroke="#fff" stroke-opacity=".12" stroke-width="2"/>
+      <rect x="88" y="64" width="24" height="16" fill="#222"/>
+      <rect x="14" y="78" width="172" height="238" rx="12" fill="#0a0709"/>
+      <rect x="22" y="150" width="156" height="158" rx="6" fill="var(--liq,#9a1f6e)"/>
+      <rect x="14" y="78" width="172" height="238" rx="12" fill="url(#gl)" stroke="#fff" stroke-opacity=".35"/>
+      <path d="M30 96v204M170 120v170" stroke="#fff" stroke-opacity=".22" stroke-width="3" stroke-linecap="round"/>
+      <text x="100" y="206" text-anchor="middle" font-family="Instrument Serif,Georgia,serif" font-style="italic" font-size="30" fill="#f2e3c8">Void</text>
+      <text x="100" y="232" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="8" letter-spacing="3" fill="#f2e3c8" fill-opacity=".8">EAU DE PARFUM</text>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="track" id="top">
+  <div class="stage">
+    <div class="word serif" id="word" aria-hidden="true">VOID</div>
+    <div class="wood"></div>
+    <div class="bottle" id="bottle"><svg viewBox="0 0 200 320" role="img" aria-label="Void perfume bottle"><use href="#bt"/></svg></div>
+    <h1 class="tag serif" id="tag">A luxury perfume<br><em>e-commerce</em> experience</h1>
+    <p class="sub" id="sub">Six accords. One black bottle. A name you carve yourself.</p>
+    <a class="ring" href="#collections" aria-label="Explore the collection">
+      <svg viewBox="0 0 100 100"><defs><path id="c" d="M50 50m-38 0a38 38 0 1 1 76 0a38 38 0 1 1-76 0"/></defs><circle cx="50" cy="50" r="48" fill="rgba(9,6,11,.6)" stroke="rgba(242,227,200,.4)"/><text font-size="8.2" letter-spacing="2.2" fill="#f2e3c8" font-family="DM Sans,sans-serif"><textPath href="#c">ENGRAVE YOUR STORY · ENGRAVE YOUR STORY ·</textPath></text></svg>
+      <span>&rarr;</span>
+    </a>
   </div>
-
-  <div class="t f1" data-f="0"><h2>Void No. 7</h2><p>A quiet perfume of rose, amber and night air.</p></div>
-
-  <div class="t f2a" data-f="1"><h2>Made slowly</h2><p>Every bottle rests for thirty days.</p></div>
-  <div class="t f2b" data-f="1"><p>Pure oils. No rush. Just one bottle in the centre of everything.</p></div>
-
-  <div class="t f3a notes" data-f="2"><b>Top</b><p>Pink pepper, bergamot</p></div>
-  <div class="t f3b notes" data-f="2"><b>Heart</b><p>Damask rose, jasmine</p></div>
-  <div class="t f3c notes" data-f="2"><b>Base</b><p>Amber, cedar, musk</p></div>
-
-  <div class="t f4" data-f="3"><h2>Make it yours</h2><p>50 ml. Free delivery on your first order.</p><a class="btn" href="#" id="order">Order on WhatsApp</a></div>
-
-  <div class="hint" id="hint">Scroll down</div>
-  <nav class="bar" aria-label="Main">
-    <a href="#" class="on" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg></a>
-    <a href="#" aria-label="Shop"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6zM9 8a3 3 0 016 0"/></svg></a>
-    <a href="#" aria-label="Information"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></a>
-  </nav>
 </div>
-</div>
+
+<section class="statement" id="statement">
+  <p class="eyebrow">The idea</p>
+  <p class="big serif" id="stmt">A scent is not worn — it is remembered. Rare woods, black glass and a name you carve yourself.</p>
+  <p class="small">Void is a small perfume house. Every bottle is filled by hand and rests for thirty days before it leaves.</p>
+</section>
+
+<section id="collections">
+  <h2 class="title serif">Collections</h2>
+  <div class="cards">
+    <article class="card"><div class="art"><svg viewBox="0 0 200 320" style="--liq:#7b1630"><use href="#bt"/></svg></div><h3 class="serif">Rouge Nuit</h3><p>Cherry, smoked wood, vanilla</p><span class="price">$180</span></article>
+    <article class="card"><div class="art"><svg viewBox="0 0 200 320" style="--liq:#c07a1a"><use href="#bt"/></svg></div><h3 class="serif">Ambre Void</h3><p>Amber, saffron, cedar</p><span class="price">$210</span></article>
+    <article class="card"><div class="art"><svg viewBox="0 0 200 320" style="--liq:#3b2a7a"><use href="#bt"/></svg></div><h3 class="serif">Iris Noir</h3><p>Iris, black pepper, musk</p><span class="price">$195</span></article>
+  </div>
+</section>
+
+<section class="feature" id="feature">
+  <div class="name serif" id="fname" aria-hidden="true">NOIR</div>
+  <div class="stagebox"><svg id="fbottle" viewBox="0 0 200 320" style="--liq:#b0287f" role="img" aria-label="Noir Rose bottle"><use href="#bt"/></svg></div>
+  <div class="facts">
+    <h3 class="serif">Noir Rose</h3>
+    <p>Dark rose opened with pink pepper and settled on oud. Made for evenings that run late.</p>
+    <dl><dt>Top</dt><dd>Pink pepper, plum</dd><dt>Heart</dt><dd>Damask rose, jasmine</dd><dt>Base</dt><dd>Oud, amber, musk</dd><dt>Size</dt><dd>100 ml, engraved free</dd></dl>
+    <button class="btn" type="button">Add to bag · $240</button><a class="btn ghost" href="#collections">See all</a>
+  </div>
+</section>
+
+<section class="types" id="scents">
+  <p class="eyebrow">Shop by scent type</p>
+  <ul id="scentList"><li class="serif">Gourmand</li><li class="serif">Woody</li><li class="serif">Oriental</li><li class="serif">Hesperidic</li><li class="serif">Floral</li></ul>
+</section>
+
+<section class="beyond"><h2 class="serif" id="bey">An experience beyond the <em>senses.</em></h2></section>
+
+<section id="contact">
+  <div class="news">
+    <h2 class="serif">Be the first to experience the <em>essence.</em></h2>
+    <form id="nf"><input type="email" aria-label="Email" placeholder="Your email" required><button class="btn" type="submit">Join</button></form>
+    <p id="nmsg" style="font-size:.85rem;color:var(--dim)" role="status"></p>
+  </div>
+</section>
+
+<footer>
+  <ul><li>Shop</li><li>Scents</li><li>Engraving</li><li>Delivery</li><li>Contact</li></ul>
+  <div class="mega serif" aria-hidden="true">Void</div>
+</footer>
 
 <script>
 (function(){
-  var track=document.getElementById('track'),stage=document.getElementById('stage'),bottle=document.getElementById('bottle'),
-      b1=document.getElementById('b1'),b2=document.getElementById('b2'),dust=document.getElementById('dust'),hint=document.getElementById('hint'),
-      texts=[].slice.call(document.querySelectorAll('.t'));
-  // keyframes per screen: x (vw from centre), y (vh), scale, rotate, bg colour, glow x
-  var K=[
-    {x:22,y:0,s:1,r:0,c:'#3a1646',g:75},
-    {x:0,y:0,s:1,r:-4,c:'#4a1c3b',g:50},
-    {x:0,y:-2,s:1.45,r:6,c:'#2b1a4d',g:50},
-    {x:20,y:2,s:.95,r:-8,c:'#5a2332',g:78}
-  ];
-  function mix(a,b,t){return a+(b-a)*t}
-  function hex(h){return [1,3,5].map(function(i){return parseInt(h.substr(i,2),16)})}
-  function ease(t){return t*t*(3-2*t)}
-  // dust
-  for(var i=0;i<22;i++){var d=document.createElement('i');d.style.left=Math.random()*100+'%';d.style.top=Math.random()*100+'%';d.dataset.sp=(0.4+Math.random()*1.6).toFixed(2);d.style.opacity=(.15+Math.random()*.5).toFixed(2);dust.appendChild(d)}
-  var dots=[].slice.call(dust.children);
-  var ticking=false;
+  var $=function(i){return document.getElementById(i)};
+  var vh=window.innerHeight,track=document.querySelector('.track'),word=$('word'),bottle=$('bottle'),tag=$('tag'),sub=$('sub'),
+      stmt=$('stmt'),fname=$('fname'),fb=$('fbottle'),feat=$('feature'),bey=$('bey'),list=[].slice.call(document.querySelectorAll('#scentList li'));
+  // split statement into words
+  var words=stmt.textContent.split(' ');stmt.textContent='';
+  var spans=words.map(function(w){var s=document.createElement('span');s.className='w';s.textContent=w+' ';stmt.appendChild(s);return s});
+  var clamp=function(v,a,b){return Math.min(b,Math.max(a,v))};
+  var tick=false;
   function render(){
-    ticking=false;
-    var max=track.offsetHeight-window.innerHeight,p=Math.min(1,Math.max(0,(window.scrollY)/max));
-    var pos=p*3,i=Math.min(2,Math.floor(pos)),t=ease(pos-i),a=K[i],b=K[i+1];
-    var x=mix(a.x,b.x,t),y=mix(a.y,b.y,t),s=mix(a.s,b.s,t),r=mix(a.r,b.r,t);
-    bottle.style.transform='translate(calc(-50% + '+x+'vw),calc(-50% + '+y+'vh)) scale('+s+') rotate('+r+'deg)';
-    var c1=hex(a.c),c2=hex(b.c);
-    stage.style.setProperty('--c1','rgb('+c1.map(function(v,k){return Math.round(mix(v,c2[k],t))}).join(',')+')');
-    stage.style.setProperty('--gx',mix(a.g,b.g,t)+'%');
-    b1.style.transform='translate('+(p*40)+'vw,'+(-p*60)+'vh)';
-    b2.style.transform='translate('+(-p*30)+'vw,'+(p*50)+'vh)';
-    dots.forEach(function(d){d.style.transform='translateY('+(-p*parseFloat(d.dataset.sp)*140)+'px)'});
-    texts.forEach(function(el){
-      var f=+el.dataset.f,o=Math.max(0,1-Math.abs(pos-f)*2.4);
-      el.style.opacity=o;el.style.transform='translateY('+((pos-f)*-24)+'px)';
-      el.style.pointerEvents=o>.5?'auto':'none';
-    });
-    hint.style.opacity=p<.04?.6:0;
+    tick=false;vh=window.innerHeight;
+    // hero
+    var max=track.offsetHeight-vh,p=clamp(window.scrollY/max,0,1);
+    bottle.style.transform='translate(-50%,-50%) translateY('+(-p*6)+'vh) rotate('+(-24+p*30)+'deg) scale('+(1+p*.32)+')';
+    word.style.transform='translateY('+(-p*14)+'vh) scale('+(1+p*.22)+')';
+    word.style.opacity=1-p*.55;
+    tag.style.opacity=clamp(1-p*2.6,0,1);tag.style.transform='translateY('+(p*30)+'px)';
+    sub.style.opacity=clamp(1-p*3,0,1);
+    // statement
+    var r=stmt.getBoundingClientRect(),t=clamp((vh*.85-r.top)/(r.height+vh*.35),0,1),n=spans.length;
+    spans.forEach(function(s,i){s.style.opacity=.16+.84*clamp(t*(n+3)-i,0,1)});
+    // feature
+    var f=feat.getBoundingClientRect(),off=(f.top+f.height/2-vh/2)/vh;
+    fname.style.transform='translateY('+(off*-18)+'vh)';
+    fb.style.transform='translateY('+(off*10)+'vh) rotate('+(off*-26+4)+'deg)';
+    // beyond
+    var b=bey.getBoundingClientRect(),bo=(b.top+b.height/2-vh/2)/vh;
+    bey.style.transform='translateY('+(bo*8)+'vh) scale('+(1-Math.abs(bo)*.12)+')';
+    // scent list
+    list.forEach(function(li){var q=li.getBoundingClientRect(),d=Math.abs(q.top+q.height/2-vh/2)/(vh/2);li.style.opacity=clamp(1.05-d*1.1,.12,1);li.style.transform='scale('+(1.03-clamp(d,0,1)*.08)+')'});
   }
-  function onScroll(){if(!ticking){ticking=true;requestAnimationFrame(render)}}
-  window.addEventListener('scroll',onScroll,{passive:true});
-  window.addEventListener('resize',onScroll);
-  render();
-  document.getElementById('order').addEventListener('click',function(e){e.preventDefault()});
+  function on(){if(!tick){tick=true;requestAnimationFrame(render)}}
+  addEventListener('scroll',on,{passive:true});addEventListener('resize',on);render();
+  $('nf').addEventListener('submit',function(e){e.preventDefault();$('nmsg').textContent='Thank you. This is a demo, so nothing was sent.'});
 })();
 </script>
 </body>
