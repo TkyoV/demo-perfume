@@ -76,13 +76,33 @@ header{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:30
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
   <linearGradient id="ch" x1="0" x2="1"><stop offset="0" stop-color="#777"/><stop offset=".45" stop-color="#f4f4f4"/><stop offset="1" stop-color="#555"/></linearGradient>
   <symbol id="fl" viewBox="0 0 200 300">
-    <rect x="70" y="4" width="60" height="46" rx="10" fill="url(#ch)"/>
-    <rect x="82" y="48" width="36" height="16" fill="#1a1a1a"/>
-    <path d="M100 62C162 62 188 118 188 190C188 252 150 296 100 296C50 296 12 252 12 190C12 118 38 62 100 62Z" fill="#0a0506" stroke="rgba(255,255,255,.35)" stroke-width="2"/>
-    <path d="M100 98C148 98 172 140 172 196C172 246 142 278 100 278C58 278 28 246 28 196C28 140 52 98 100 98Z" fill="var(--liq,#c1051f)"/>
-    <path d="M44 150C48 128 62 112 80 106" stroke="#fff" stroke-opacity=".55" stroke-width="6" fill="none" stroke-linecap="round"/>
-    <text x="100" y="200" text-anchor="middle" font-family="Syne,sans-serif" font-weight="800" font-size="28" fill="#fff1ee">VOID</text>
-    <text x="100" y="222" text-anchor="middle" font-family="Manrope,sans-serif" font-size="8" letter-spacing="3" fill="#fff1ee" fill-opacity=".85">PARFUM</text>
+    <defs>
+      <linearGradient id="cp" x1="0" x2="1"><stop offset="0" stop-color="#0b0b0d"/><stop offset=".18" stop-color="#4a4a52"/><stop offset=".32" stop-color="#15151a"/><stop offset="1" stop-color="#050506"/></linearGradient>
+      <linearGradient id="dk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".05"/><stop offset="1" stop-color="#000" stop-opacity=".6"/></linearGradient>
+      <linearGradient id="rf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      <linearGradient id="bs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity=".03"/></linearGradient>
+    </defs>
+    <ellipse cx="100" cy="292" rx="78" ry="6" fill="#000" fill-opacity=".55"/>
+    <rect x="58" y="2" width="84" height="58" rx="6" fill="url(#cp)"/>
+    <path d="M70 6v50M82 6v50M94 6v50M106 6v50M118 6v50M130 6v50" stroke="#fff" stroke-opacity=".07" stroke-width="1.5"/>
+    <rect x="58" y="2" width="84" height="4" rx="2" fill="#fff" fill-opacity=".25"/>
+    <rect x="68" y="58" width="64" height="12" rx="2" fill="url(#ch)"/>
+    <rect x="78" y="70" width="44" height="14" fill="#1c1315" stroke="#fff" stroke-opacity=".2"/>
+    <rect x="18" y="82" width="164" height="208" rx="16" fill="#120a0c" stroke="#fff" stroke-opacity=".4" stroke-width="1.5"/>
+    <rect x="30" y="94" width="140" height="150" rx="8" fill="var(--liq,#c1051f)"/>
+    <rect x="30" y="94" width="140" height="150" rx="8" fill="url(#dk)"/>
+    <rect x="30" y="94" width="140" height="3" rx="1.5" fill="#fff" fill-opacity=".5"/>
+    <rect x="30" y="244" width="140" height="36" rx="6" fill="url(#bs)"/>
+    <rect x="30" y="244" width="140" height="1.5" fill="#fff" fill-opacity=".5"/>
+    <rect x="24" y="90" width="152" height="194" rx="12" fill="none" stroke="#fff" stroke-opacity=".14"/>
+    <rect x="24" y="100" width="9" height="170" rx="4.5" fill="url(#rf)"/>
+    <rect x="166" y="110" width="4" height="140" rx="2" fill="url(#rf)" fill-opacity=".5"/>
+    <path d="M40 96L120 96L60 282L40 282Z" fill="#fff" fill-opacity=".05"/>
+    <circle cx="148" cy="128" r="2" fill="#fff" fill-opacity=".4"/><circle cx="142" cy="150" r="1.3" fill="#fff" fill-opacity=".35"/>
+    <rect x="54" y="146" width="92" height="62" rx="3" fill="#080304" fill-opacity=".78" stroke="#e6c27a" stroke-opacity=".7" stroke-width=".8"/>
+    <text x="100" y="178" text-anchor="middle" font-family="Syne,sans-serif" font-weight="800" font-size="26" letter-spacing="4" fill="#fff1ee">VOID</text>
+    <path d="M70 188h60" stroke="#e6c27a" stroke-opacity=".8" stroke-width=".8"/>
+    <text x="100" y="200" text-anchor="middle" font-family="Manrope,sans-serif" font-size="6.5" letter-spacing="2.5" fill="#e6c27a">PARFUM · 50 ML</text>
   </symbol></defs></svg>
 
 <div class="track" id="top"><div class="stage">
