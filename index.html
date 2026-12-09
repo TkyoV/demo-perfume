@@ -2,204 +2,148 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Void – Luxury Perfume</title>
-<meta name="claude:search" content="Void, a dark luxury perfume shop demo. A huge cream VOID wordmark sits behind a tilted black glass bottle that straightens as you scroll, then collections, a plum featured scent, scent types and a footer.">
+<title>Void – Wear the void</title>
+<meta name="claude:search" content="Void, a bold red and black perfume shop demo. A black eclipse with a glowing red ring and a round flask floods the screen red as you scroll, then stacking product cards and a scent picker that changes the bottle colour.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Manrope:wght@300;400;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#09060b;--plum:#4a0f3a;--plum2:#1d0618;--cream:#f2e3c8;--gold:#f0b44c;--dim:rgba(242,227,200,.62);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+:root{--k:#070304;--r:#d00a22;--r2:#ff2a3d;--w:#fff1ee;--d:rgba(255,241,238,.62);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box;margin:0}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{background:var(--bg);color:var(--cream);font-family:'DM Sans',system-ui,sans-serif;font-weight:300;overflow-x:hidden}
-.serif{font-family:'Instrument Serif',Georgia,serif;font-weight:400}
-em{font-style:italic}
-a{color:inherit}
-:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-header{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:16px 5vw}
-.logo{font-family:'Instrument Serif',Georgia,serif;font-size:1.7rem;text-decoration:none}
-nav{display:flex;gap:8px}
-nav a{font-size:.72rem;padding:6px 12px;border:1px solid rgba(242,227,200,.35);border-radius:99px;text-decoration:none;background:rgba(9,6,11,.35);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+body{background:var(--k);color:var(--w);font-family:Manrope,system-ui,sans-serif;font-weight:300;overflow-x:hidden;max-width:100vw}
+.sy{font-family:Syne,system-ui,sans-serif;font-weight:800;letter-spacing:-.02em}
+:focus-visible{outline:2px solid var(--w);outline-offset:3px}
+header{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:14px 18px}
+.logo{font-size:1.5rem;text-decoration:none;color:var(--w);mix-blend-mode:difference}
+.bag{display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:99px;border:1px solid rgba(255,255,255,.25);background:rgba(7,3,4,.45);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--w);font:600 .8rem Manrope,sans-serif;cursor:pointer}
+.bag b{display:grid;place-items:center;min-width:22px;height:22px;border-radius:99px;background:var(--r2);font-size:.75rem;transition:transform .25s}
+.bag b.pop{transform:scale(1.5)}
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:14px;padding:7px 7px 7px 22px;border:0;border-radius:99px;background:linear-gradient(180deg,#ff5566,#d0001f);color:#fff;font:600 .95rem Manrope,sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 10px 30px rgba(255,30,60,.45),inset 0 1px 0 rgba(255,255,255,.45);transition:transform .15s,box-shadow .2s}
+.btn i{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#fff;color:#d0001f;font-style:normal;font-size:1.1rem;transition:transform .25s}
+.btn:hover i,.btn:focus-visible i{transform:translateX(4px) rotate(-45deg)}
+.btn:active{transform:scale(.96);box-shadow:0 4px 14px rgba(255,30,60,.4),inset 0 1px 0 rgba(255,255,255,.45)}
+.ghost{display:inline-flex;align-items:center;padding:14px 22px;border-radius:99px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.06);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--w);font:600 .9rem Manrope,sans-serif;text-decoration:none}
 /* hero */
 .track{height:300vh}
-.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(70% 55% at 50% 58%,#7a1f5c 0%,#2a0a26 45%,var(--bg) 80%)}
-.word{position:absolute;left:0;right:0;top:15%;text-align:center;font-size:clamp(9rem,44vw,32rem);line-height:.9;color:var(--cream);will-change:transform,opacity}
-.bottle{position:absolute;left:50%;top:56%;width:min(52vw,300px);will-change:transform;filter:drop-shadow(0 40px 50px rgba(0,0,0,.7))}
-.bottle svg{display:block;width:100%;height:auto}
-.wood{position:absolute;left:50%;top:78%;width:min(95vw,640px);height:90px;transform:translateX(-50%);background:radial-gradient(50% 60% at 50% 40%,#3b2a2f,transparent 70%);filter:blur(6px)}
-.tag{position:absolute;left:5vw;bottom:calc(env(safe-area-inset-bottom,0px) + 7vh);font-size:clamp(1.7rem,6.5vw,3rem);line-height:1.05}
-.tag em{color:var(--cream)}
-.sub{position:absolute;right:5vw;bottom:calc(env(safe-area-inset-bottom,0px) + 18vh);width:34vw;max-width:220px;font-size:.78rem;line-height:1.5;color:var(--dim);text-align:right}
-.ring{position:absolute;right:5vw;bottom:calc(env(safe-area-inset-bottom,0px) + 6vh);width:84px;height:84px;display:grid;place-items:center;text-decoration:none}
-.ring svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 18s linear infinite}
-.ring span{width:38px;height:38px;border-radius:50%;background:var(--gold);color:var(--bg);display:grid;place-items:center;font-size:1.1rem}
-@keyframes spin{to{transform:rotate(360deg)}}
-/* sections */
-section{position:relative;padding:18vh 6vw}
-.eyebrow{font-size:.75rem;color:var(--dim);margin-bottom:1.2rem}
-.big{font-size:clamp(2.2rem,8.5vw,5rem);line-height:1.05;max-width:16ch}
-.statement .w{opacity:.16;transition:opacity .25s}
-.statement p.small{margin-top:2rem;max-width:34ch;color:var(--dim);line-height:1.6}
-h2.title{font-size:clamp(2.2rem,8vw,4rem);text-align:center;margin-bottom:3rem}
-.cards{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 6vw 10px;margin:0 -6vw}
-.card{flex:0 0 72vw;max-width:340px;scroll-snap-align:center;border:1px solid rgba(242,227,200,.2);border-radius:6px;background:linear-gradient(#150d17,#0d070f);padding:26px 20px 20px;text-align:center}
-.card:nth-child(2){border-color:var(--gold)}
-.card .art{height:240px;display:grid;place-items:center}
-.card svg{width:96px;height:auto;filter:drop-shadow(0 20px 20px rgba(0,0,0,.6))}
-.card h3{font-size:1.7rem;margin-top:10px}
-.card p{font-size:.85rem;color:var(--dim);margin:.3rem 0 .9rem}
-.price{color:var(--gold);font-size:.95rem}
-/* feature */
-.feature{background:linear-gradient(#240a1e,var(--plum) 40%,var(--plum2));overflow:hidden;padding:16vh 6vw 12vh}
-.feature .name{position:absolute;left:0;right:0;top:9vh;text-align:center;font-size:clamp(7rem,34vw,24rem);line-height:.9;color:var(--cream);will-change:transform}
-.feature .stagebox{position:relative;height:min(105vw,520px);display:grid;place-items:center;margin-top:8vh}
-.feature .stagebox svg{width:min(48vw,240px);height:auto;filter:drop-shadow(0 30px 40px rgba(0,0,0,.6));will-change:transform}
-.facts{max-width:520px;margin:2rem auto 0}
-.facts h3{font-size:2.2rem}
-.facts p{color:var(--dim);line-height:1.6;margin:.5rem 0 1.2rem}
-.facts dl{display:grid;grid-template-columns:auto 1fr;gap:10px 22px;border-top:1px solid rgba(242,227,200,.2);padding-top:1rem;font-size:.9rem}
-.facts dt{color:var(--dim)}
-.btn{display:inline-block;margin-top:1.6rem;padding:.9rem 1.7rem;border:0;border-radius:99px;background:var(--gold);color:var(--bg);font:400 .95rem 'DM Sans',sans-serif;text-decoration:none;cursor:pointer}
-.btn.ghost{background:none;color:var(--cream);border:1px solid rgba(242,227,200,.4);margin-left:8px}
-/* scent types */
-.types{text-align:center}
-.types ul{list-style:none;padding:0}
-.types li{font-size:clamp(2.6rem,12vw,6rem);line-height:1.15;opacity:.2;transition:opacity .2s,transform .2s}
-.types li:nth-child(even){font-style:italic}
-/* beyond */
-.beyond{min-height:90vh;display:grid;place-items:center;text-align:center;background:radial-gradient(60% 50% at 50% 50%,#6a1a52,var(--bg) 75%)}
-.beyond h2{font-size:clamp(2.4rem,10vw,6rem);line-height:1.05;max-width:12ch;will-change:transform}
-/* footer */
-.news{display:grid;gap:1.4rem;max-width:560px;margin:0 auto 12vh}
-.news h2{font-size:clamp(2rem,7vw,3rem);line-height:1.1}
-.news form{display:flex;gap:8px}
-.news input{flex:1;min-width:0;padding:.9rem 1.1rem;border-radius:99px;border:1px solid rgba(242,227,200,.35);background:none;color:var(--cream);font:inherit}
-.news .btn{margin:0}
-footer{position:relative;overflow:hidden;padding:0 6vw;text-align:center}
-footer ul{list-style:none;padding:0;display:flex;justify-content:center;gap:22px;flex-wrap:wrap;font-size:.85rem;color:var(--dim)}
-footer .mega{font-size:clamp(9rem,46vw,34rem);line-height:.78;color:var(--cream);margin-top:8vh;margin-bottom:-.12em}
-@media(min-width:760px){.cards{margin:0;padding:0;overflow:visible;justify-content:center}.card{flex:0 1 300px}}
-@media(prefers-reduced-motion:reduce){.ring svg{animation:none}}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--k)}
+.hl{position:absolute;left:18px;right:18px;top:calc(env(safe-area-inset-top,0px) + 74px);font-size:min(13vw,84px);line-height:.95;z-index:6;will-change:transform,opacity}
+.hl span{color:var(--r2)}
+.orb{position:absolute;left:50%;top:56%;width:min(78vw,400px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#000 56%,#2a0006 66%,#ff1e3a 69%,#7a0012 74%,transparent 78%);box-shadow:0 0 90px 10px rgba(255,30,60,.45);will-change:transform}
+.ringt{position:absolute;left:50%;top:56%;width:min(104vw,540px);aspect-ratio:1;transform:translate(-50%,-50%);will-change:transform;animation:spin 30s linear infinite}
+.ringt svg{width:100%;height:100%;overflow:visible}
+@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.disc{position:absolute;left:50%;top:56%;width:130vmax;height:130vmax;border-radius:50%;background:radial-gradient(circle,#ff2a3d,#d00a22 55%,#a00018);transform:translate(-50%,-50%) scale(0);will-change:transform}
+.bottle{position:absolute;left:50%;top:56%;width:min(34vw,170px);z-index:5;will-change:transform;filter:drop-shadow(0 30px 30px rgba(0,0,0,.7))}
+.bottle svg{display:block;width:100%;height:auto;animation:fl 5s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-12px)}}
+.cta{position:absolute;left:18px;right:18px;bottom:calc(env(safe-area-inset-bottom,0px) + 22px);display:flex;gap:10px;align-items:center;flex-wrap:wrap;z-index:6;will-change:opacity}
+/* marquee */
+.marq{background:var(--r);color:var(--k);padding:5vh 0;overflow:hidden;white-space:nowrap}
+.marq div{display:inline-block;font-size:min(18vw,120px);will-change:transform}
+.marq em{font-style:normal;color:transparent;-webkit-text-stroke:2px var(--k)}
+/* products */
+.prod{background:linear-gradient(var(--r),var(--k) 30%);padding:10vh 16px 14vh}
+.prod h2{font-size:min(10vw,60px);line-height:1;margin:0 2px 5vh}
+.pc{position:sticky;display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:6px;height:min(60svh,460px);margin-bottom:16px;padding:20px 18px;border-radius:28px;overflow:hidden;box-shadow:0 -10px 40px rgba(0,0,0,.45)}
+.pc:nth-of-type(1){top:70px;background:linear-gradient(150deg,#ff3347,#a00018)}
+.pc:nth-of-type(2){top:84px;background:linear-gradient(150deg,#3a0a10,#0e0304);border:1px solid rgba(255,42,61,.35)}
+.pc:nth-of-type(3){top:98px;background:linear-gradient(150deg,#ff7a3d,#c2200a)}
+.pc h3{font-size:min(9vw,44px);line-height:1}
+.pc p{font-size:.82rem;margin:.5rem 0 1rem;opacity:.85;line-height:1.45}
+.pc .pr{font:800 1.3rem Syne,sans-serif}
+.pc svg{width:100%;max-width:170px;height:auto;justify-self:center;align-self:center;filter:drop-shadow(0 20px 20px rgba(0,0,0,.5))}
+/* pick */
+.pick{padding:12vh 18px;text-align:center;background:radial-gradient(70% 50% at 50% 38%,rgba(255,42,61,.28),transparent 70%)}
+.pick h2{font-size:min(10vw,58px);line-height:1}
+.pick .big{width:min(44vw,200px);margin:6vh auto 3vh;display:block;transition:transform .4s}
+.pick .big.sw{transform:scale(.9) rotate(-6deg)}
+.chips{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:2vh 0}
+.chip{padding:11px 18px;border-radius:99px;border:1px solid rgba(255,255,255,.3);background:none;color:var(--w);font:600 .85rem Manrope,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--w);color:var(--k);border-color:var(--w)}
+#pn{font-size:min(11vw,52px);margin-top:2vh}
+#pd{max-width:32ch;margin:.6rem auto 1.6rem;color:var(--d);line-height:1.55;font-size:.92rem}
+/* outro */
+.outro{padding:10vh 18px 4vh;text-align:center;overflow:hidden}
+.outro .mega{font-size:min(27vw,200px);line-height:.85;color:transparent;-webkit-text-stroke:2px var(--r2);margin-top:8vh}
+.outro p.s{font-size:.78rem;color:var(--d);margin-top:3vh}
+@media(prefers-reduced-motion:reduce){.ringt,.bottle svg{animation:none}}
 </style>
 </head>
 <body>
-<header>
-  <a class="logo" href="#top">Void</a>
-  <nav aria-label="Main"><a href="#collections">Shop</a><a href="#scents">Scents</a><a href="#contact">Contact</a></nav>
-</header>
+<header><a class="logo sy" href="#top">VOID</a><button class="bag" type="button" id="bag" aria-label="Bag">Bag <b id="cnt">0</b></button></header>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".3" stop-color="#fff" stop-opacity=".03"/><stop offset=".75" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#fff" stop-opacity=".28"/></linearGradient>
-    <linearGradient id="cap" x1="0" x2="1"><stop offset="0" stop-color="#111"/><stop offset=".5" stop-color="#3a3a3f"/><stop offset="1" stop-color="#0c0c0e"/></linearGradient>
-    <symbol id="bt" viewBox="0 0 200 320">
-      <rect x="62" y="4" width="76" height="62" rx="5" fill="url(#cap)"/>
-      <path d="M72 8v56M84 8v56M96 8v56M108 8v56M120 8v56M132 8v56" stroke="#fff" stroke-opacity=".12" stroke-width="2"/>
-      <rect x="88" y="64" width="24" height="16" fill="#222"/>
-      <rect x="14" y="78" width="172" height="238" rx="12" fill="#0a0709"/>
-      <rect x="22" y="150" width="156" height="158" rx="6" fill="var(--liq,#9a1f6e)"/>
-      <rect x="14" y="78" width="172" height="238" rx="12" fill="url(#gl)" stroke="#fff" stroke-opacity=".35"/>
-      <path d="M30 96v204M170 120v170" stroke="#fff" stroke-opacity=".22" stroke-width="3" stroke-linecap="round"/>
-      <text x="100" y="206" text-anchor="middle" font-family="Instrument Serif,Georgia,serif" font-style="italic" font-size="30" fill="#f2e3c8">Void</text>
-      <text x="100" y="232" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="8" letter-spacing="3" fill="#f2e3c8" fill-opacity=".8">EAU DE PARFUM</text>
-    </symbol>
-  </defs>
-</svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="ch" x1="0" x2="1"><stop offset="0" stop-color="#777"/><stop offset=".45" stop-color="#f4f4f4"/><stop offset="1" stop-color="#555"/></linearGradient>
+  <symbol id="fl" viewBox="0 0 200 300">
+    <rect x="70" y="4" width="60" height="46" rx="10" fill="url(#ch)"/>
+    <rect x="82" y="48" width="36" height="16" fill="#1a1a1a"/>
+    <path d="M100 62C162 62 188 118 188 190C188 252 150 296 100 296C50 296 12 252 12 190C12 118 38 62 100 62Z" fill="#0a0506" stroke="rgba(255,255,255,.35)" stroke-width="2"/>
+    <path d="M100 98C148 98 172 140 172 196C172 246 142 278 100 278C58 278 28 246 28 196C28 140 52 98 100 98Z" fill="var(--liq,#c1051f)"/>
+    <path d="M44 150C48 128 62 112 80 106" stroke="#fff" stroke-opacity=".55" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <text x="100" y="200" text-anchor="middle" font-family="Syne,sans-serif" font-weight="800" font-size="28" fill="#fff1ee">VOID</text>
+    <text x="100" y="222" text-anchor="middle" font-family="Manrope,sans-serif" font-size="8" letter-spacing="3" fill="#fff1ee" fill-opacity=".85">PARFUM</text>
+  </symbol></defs></svg>
 
-<div class="track" id="top">
-  <div class="stage">
-    <div class="word serif" id="word" aria-hidden="true">VOID</div>
-    <div class="wood"></div>
-    <div class="bottle" id="bottle"><svg viewBox="0 0 200 320" role="img" aria-label="Void perfume bottle"><use href="#bt"/></svg></div>
-    <h1 class="tag serif" id="tag">A luxury perfume<br><em>e-commerce</em> experience</h1>
-    <p class="sub" id="sub">Six accords. One black bottle. A name you carve yourself.</p>
-    <a class="ring" href="#collections" aria-label="Explore the collection">
-      <svg viewBox="0 0 100 100"><defs><path id="c" d="M50 50m-38 0a38 38 0 1 1 76 0a38 38 0 1 1-76 0"/></defs><circle cx="50" cy="50" r="48" fill="rgba(9,6,11,.6)" stroke="rgba(242,227,200,.4)"/><text font-size="8.2" letter-spacing="2.2" fill="#f2e3c8" font-family="DM Sans,sans-serif"><textPath href="#c">ENGRAVE YOUR STORY · ENGRAVE YOUR STORY ·</textPath></text></svg>
-      <span>&rarr;</span>
-    </a>
-  </div>
-</div>
+<div class="track" id="top"><div class="stage">
+  <div class="disc" id="disc"></div>
+  <div class="orb" id="orb"></div>
+  <div class="ringt" id="ringt"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><path id="rp" d="M100 100m-92 0a92 92 0 1 1 184 0a92 92 0 1 1-184 0"/></defs><text font-family="Syne,sans-serif" font-weight="800" font-size="11" letter-spacing="4" fill="#ff2a3d"><textPath href="#rp">VOID · FILLED BY HAND · RESTED 30 DAYS · VOID · MADE AT NIGHT ·</textPath></text></svg></div>
+  <div class="bottle" id="bottle"><svg viewBox="0 0 200 300" role="img" aria-label="Void flask"><use href="#fl"/></svg></div>
+  <h1 class="hl sy" id="hl">Wear<br>the <span>void.</span></h1>
+  <div class="cta" id="cta"><a class="btn" href="#products">Shop now <i>&rarr;</i></a><a class="ghost" href="#pick">Find your scent</a></div>
+</div></div>
 
-<section class="statement" id="statement">
-  <p class="eyebrow">The idea</p>
-  <p class="big serif" id="stmt">A scent is not worn — it is remembered. Rare woods, black glass and a name you carve yourself.</p>
-  <p class="small">Void is a small perfume house. Every bottle is filled by hand and rests for thirty days before it leaves.</p>
+<div class="marq" aria-hidden="true"><div class="sy" id="mq">VOID <em>NOIR</em> ROUGE <em>EMBER</em> VOID <em>NOIR</em> ROUGE <em>EMBER</em> VOID <em>NOIR</em> ROUGE</div></div>
+
+<section class="prod" id="products">
+  <h2 class="sy">Three ways<br>to disappear.</h2>
+  <article class="pc"><div><h3 class="sy">Rouge</h3><p>Red cherry, smoked wood, vanilla.</p><span class="pr">$180</span></div><svg viewBox="0 0 200 300" style="--liq:#ff2a3d"><use href="#fl"/></svg></article>
+  <article class="pc"><div><h3 class="sy">Noir</h3><p>Black pepper, iris, dark musk.</p><span class="pr">$195</span></div><svg viewBox="0 0 200 300" style="--liq:#5a0a14"><use href="#fl"/></svg></article>
+  <article class="pc"><div><h3 class="sy">Ember</h3><p>Saffron, amber, warm cedar.</p><span class="pr">$210</span></div><svg viewBox="0 0 200 300" style="--liq:#ff8a3d"><use href="#fl"/></svg></article>
 </section>
 
-<section id="collections">
-  <h2 class="title serif">Collections</h2>
-  <div class="cards">
-    <article class="card"><div class="art"><svg viewBox="0 0 200 320" style="--liq:#7b1630"><use href="#bt"/></svg></div><h3 class="serif">Rouge Nuit</h3><p>Cherry, smoked wood, vanilla</p><span class="price">$180</span></article>
-    <article class="card"><div class="art"><svg viewBox="0 0 200 320" style="--liq:#c07a1a"><use href="#bt"/></svg></div><h3 class="serif">Ambre Void</h3><p>Amber, saffron, cedar</p><span class="price">$210</span></article>
-    <article class="card"><div class="art"><svg viewBox="0 0 200 320" style="--liq:#3b2a7a"><use href="#bt"/></svg></div><h3 class="serif">Iris Noir</h3><p>Iris, black pepper, musk</p><span class="price">$195</span></article>
-  </div>
+<section class="pick" id="pick">
+  <h2 class="sy">Pick your<br>void.</h2>
+  <svg class="big" id="big" viewBox="0 0 200 300" style="--liq:#ff2a3d" role="img" aria-label="Selected bottle"><use href="#fl"/></svg>
+  <div class="chips" role="group" aria-label="Scent"><button class="chip" type="button" aria-pressed="true" data-n="Rouge" data-c="#ff2a3d" data-d="Red cherry, smoked wood, vanilla. Sweet and loud.">Rouge</button><button class="chip" type="button" aria-pressed="false" data-n="Noir" data-c="#5a0a14" data-d="Black pepper, iris, dark musk. Quiet and deep.">Noir</button><button class="chip" type="button" aria-pressed="false" data-n="Ember" data-c="#ff8a3d" data-d="Saffron, amber, warm cedar. Soft like a fire.">Ember</button></div>
+  <h3 class="sy" id="pn">Rouge</h3><p id="pd">Red cherry, smoked wood, vanilla. Sweet and loud.</p>
+  <button class="btn" type="button" id="add">Add to bag <i>+</i></button>
 </section>
 
-<section class="feature" id="feature">
-  <div class="name serif" id="fname" aria-hidden="true">NOIR</div>
-  <div class="stagebox"><svg id="fbottle" viewBox="0 0 200 320" style="--liq:#b0287f" role="img" aria-label="Noir Rose bottle"><use href="#bt"/></svg></div>
-  <div class="facts">
-    <h3 class="serif">Noir Rose</h3>
-    <p>Dark rose opened with pink pepper and settled on oud. Made for evenings that run late.</p>
-    <dl><dt>Top</dt><dd>Pink pepper, plum</dd><dt>Heart</dt><dd>Damask rose, jasmine</dd><dt>Base</dt><dd>Oud, amber, musk</dd><dt>Size</dt><dd>100 ml, engraved free</dd></dl>
-    <button class="btn" type="button">Add to bag · $240</button><a class="btn ghost" href="#collections">See all</a>
-  </div>
-</section>
-
-<section class="types" id="scents">
-  <p class="eyebrow">Shop by scent type</p>
-  <ul id="scentList"><li class="serif">Gourmand</li><li class="serif">Woody</li><li class="serif">Oriental</li><li class="serif">Hesperidic</li><li class="serif">Floral</li></ul>
-</section>
-
-<section class="beyond"><h2 class="serif" id="bey">An experience beyond the <em>senses.</em></h2></section>
-
-<section id="contact">
-  <div class="news">
-    <h2 class="serif">Be the first to experience the <em>essence.</em></h2>
-    <form id="nf"><input type="email" aria-label="Email" placeholder="Your email" required><button class="btn" type="submit">Join</button></form>
-    <p id="nmsg" style="font-size:.85rem;color:var(--dim)" role="status"></p>
-  </div>
-</section>
-
-<footer>
-  <ul><li>Shop</li><li>Scents</li><li>Engraving</li><li>Delivery</li><li>Contact</li></ul>
-  <div class="mega serif" aria-hidden="true">Void</div>
+<footer class="outro">
+  <a class="btn" href="#top">Back to the top <i>&uarr;</i></a>
+  <div class="mega sy" aria-hidden="true">VOID</div>
+  <p class="s">Demo website by Tokyo Void</p>
 </footer>
 
 <script>
 (function(){
-  var $=function(i){return document.getElementById(i)};
-  var vh=window.innerHeight,track=document.querySelector('.track'),word=$('word'),bottle=$('bottle'),tag=$('tag'),sub=$('sub'),
-      stmt=$('stmt'),fname=$('fname'),fb=$('fbottle'),feat=$('feature'),bey=$('bey'),list=[].slice.call(document.querySelectorAll('#scentList li'));
-  // split statement into words
-  var words=stmt.textContent.split(' ');stmt.textContent='';
-  var spans=words.map(function(w){var s=document.createElement('span');s.className='w';s.textContent=w+' ';stmt.appendChild(s);return s});
-  var clamp=function(v,a,b){return Math.min(b,Math.max(a,v))};
-  var tick=false;
+  var $=function(i){return document.getElementById(i)},cl=function(v,a,b){return Math.min(b,Math.max(a,v))};
+  var track=document.querySelector('.track'),orb=$('orb'),ringt=$('ringt'),disc=$('disc'),bottle=$('bottle'),hl=$('hl'),cta=$('cta'),mq=$('mq'),tick=false;
   function render(){
-    tick=false;vh=window.innerHeight;
-    // hero
-    var max=track.offsetHeight-vh,p=clamp(window.scrollY/max,0,1);
-    bottle.style.transform='translate(-50%,-50%) translateY('+(-p*6)+'vh) rotate('+(-24+p*30)+'deg) scale('+(1+p*.32)+')';
-    word.style.transform='translateY('+(-p*14)+'vh) scale('+(1+p*.22)+')';
-    word.style.opacity=1-p*.55;
-    tag.style.opacity=clamp(1-p*2.6,0,1);tag.style.transform='translateY('+(p*30)+'px)';
-    sub.style.opacity=clamp(1-p*3,0,1);
-    // statement
-    var r=stmt.getBoundingClientRect(),t=clamp((vh*.85-r.top)/(r.height+vh*.35),0,1),n=spans.length;
-    spans.forEach(function(s,i){s.style.opacity=.16+.84*clamp(t*(n+3)-i,0,1)});
-    // feature
-    var f=feat.getBoundingClientRect(),off=(f.top+f.height/2-vh/2)/vh;
-    fname.style.transform='translateY('+(off*-18)+'vh)';
-    fb.style.transform='translateY('+(off*10)+'vh) rotate('+(off*-26+4)+'deg)';
-    // beyond
-    var b=bey.getBoundingClientRect(),bo=(b.top+b.height/2-vh/2)/vh;
-    bey.style.transform='translateY('+(bo*8)+'vh) scale('+(1-Math.abs(bo)*.12)+')';
-    // scent list
-    list.forEach(function(li){var q=li.getBoundingClientRect(),d=Math.abs(q.top+q.height/2-vh/2)/(vh/2);li.style.opacity=clamp(1.05-d*1.1,.12,1);li.style.transform='scale('+(1.03-clamp(d,0,1)*.08)+')'});
+    tick=false;var vh=innerHeight,max=track.offsetHeight-vh,y=scrollY,p=cl(y/max,0,1),d=cl((p-.3)/.55,0,1);
+    orb.style.transform='translate(-50%,-50%) scale('+(1+p*.5)+')';
+    ringt.style.opacity=1-cl(p*2.2,0,1);
+    disc.style.transform='translate(-50%,-50%) scale('+(d*d)+')';
+    bottle.style.transform='translate(-50%,-50%) translateY('+(-p*5)+'vh) rotate('+(p*14)+'deg) scale('+(1+p*.35)+')';
+    hl.style.transform='translateY('+(-p*40)+'px)';hl.style.opacity=1-cl(p*2.4,0,1);
+    cta.style.opacity=1-cl(p*3,0,1);cta.style.pointerEvents=p>.3?'none':'auto';
+    mq.style.transform='translateX('+(-y*.35)+'px)';
   }
   function on(){if(!tick){tick=true;requestAnimationFrame(render)}}
   addEventListener('scroll',on,{passive:true});addEventListener('resize',on);render();
-  $('nf').addEventListener('submit',function(e){e.preventDefault();$('nmsg').textContent='Thank you. This is a demo, so nothing was sent.'});
+  // scent picker
+  var chips=[].slice.call(document.querySelectorAll('.chip')),big=$('big'),cnt=$('cnt'),n=0,cur='Rouge';
+  chips.forEach(function(c){c.addEventListener('click',function(){
+    chips.forEach(function(o){o.setAttribute('aria-pressed',o===c)});
+    big.classList.add('sw');
+    setTimeout(function(){big.style.setProperty('--liq',c.dataset.c);big.classList.remove('sw')},180);
+    cur=c.dataset.n;$('pn').textContent=cur;$('pd').textContent=c.dataset.d;
+  })});
+  function add(){n++;cnt.textContent=n;cnt.classList.add('pop');setTimeout(function(){cnt.classList.remove('pop')},250)}
+  $('add').addEventListener('click',add);
+  $('bag').addEventListener('click',function(){$('pick').scrollIntoView({behavior:'smooth'})});
 })();
 </script>
 </body>
